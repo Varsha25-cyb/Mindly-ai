@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mindly.ai — Preparing India's Next Generation for the AI Era</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:        #06080d;
+  --bg-1:      #0a0e16;
+  --bg-2:      #0f1520;
+  --bg-card:   #101620;
+  --border:    rgba(255,255,255,0.07);
+  --border-hi: rgba(255,255,255,0.13);
+  --text:      #eef2ff;
+  --text-2:    #8b95b8;
+  --text-3:    #3e4a62;
+  --accent:    #4f7ef7;
+  --accent-2:  #34c98a;
+  --accent-warm:#f5a623;
+  --accent-dim:#142040;
+  --accent-glow:rgba(79,126,247,0.18);
+  --r:         10px;
+  --r-lg:      16px;
+  --r-xl:      24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--accent);color:#fff}
+
+/* NOISE */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:0.022;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1.25rem,4vw,3.5rem);
+  background:rgba(6,8,13,0.82);
+  backdrop-filter:blur(24px) saturate(160%);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:9px;
+  font-size:.95rem;font-weight:600;letter-spacing:-.02em;color:var(--text);
+}
+.logo-mark{
+  width:30px;height:30px;background:var(--accent);
+  border-radius:8px;display:grid;place-items:center;
+  font-size:.78rem;color:#fff;font-weight:700;
+  box-shadow:0 0 20px rgba(79,126,247,.45);
+}
+.nav-links{
+  display:flex;gap:2rem;align-items:center;
+  position:absolute;left:50%;transform:translateX(-50%);
+}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--text-2);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 20px;border-radius:50px;
+  font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;
+  cursor:pointer;transition:all .2s;border:none;
+}
+.btn-ghost{background:transparent;color:var(--text-2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--border-hi);color:var(--text);background:rgba(255,255,255,.04)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 0 22px rgba(79,126,247,.3)}
+.btn-accent:hover{background:#6a94f9;box-shadow:0 0 32px rgba(79,126,247,.5);transform:translateY(-1px)}
+.btn-lg{padding:12px 28px;font-size:.9rem;border-radius:10px}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:grid;align-items:center;
+  padding-top:62px;
+  position:relative;overflow:hidden;
+}
+.hero-aurora{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 60% 25%, rgba(79,126,247,.13) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 40% at 10% 75%, rgba(52,201,138,.07) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 30% at 85% 80%, rgba(245,166,35,.05) 0%, transparent 55%);
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 35%, black 20%, transparent 75%);
+}
+.hero-inner{
+  position:relative;z-index:1;
+  max-width:1200px;margin:0 auto;
+  padding:clamp(5rem,10vw,8rem) clamp(1.25rem,4vw,3.5rem) clamp(4rem,8vw,6rem);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4.5rem;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(79,126,247,.3);
+  background:rgba(79,126,247,.08);
+  padding:5px 14px 5px 8px;
+  border-radius:50px;
+  font-size:.72rem;font-weight:600;color:var(--accent);
+  margin-bottom:1.5rem;letter-spacing:.05em;text-transform:uppercase;
+  animation:fadeUp .5s ease both;
+}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,4.8vw,4.2rem);
+  line-height:1.05;letter-spacing:-.02em;
+  color:var(--text);margin-bottom:1.25rem;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero-h1 em{
+  font-style:italic;
+  background:linear-gradient(135deg,#4f7ef7 20%,#34c98a 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:1rem;color:var(--text-2);
+  max-width:470px;margin-bottom:2.25rem;line-height:1.75;
+  animation:fadeUp .6s .2s ease both;
+}
+.hero-actions{
+  display:flex;gap:.75rem;flex-wrap:wrap;
+  animation:fadeUp .6s .3s ease both;margin-bottom:2.5rem;
+}
+.hero-trust{
+  display:flex;align-items:center;gap:1rem;
+  animation:fadeUp .6s .4s ease both;
+  padding-top:1.5rem;border-top:1px solid var(--border);
+}
+.trust-badges{display:flex;gap:.5rem;flex-wrap:wrap}
+.t-badge{
+  font-size:.72rem;font-weight:600;color:var(--text-3);
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.02);
+  padding:3px 10px;border-radius:50px;
+}
+
+/* Hero right: problem cards */
+.hero-right{
+  animation:fadeLeft .7s .25s ease both;
+  display:flex;flex-direction:column;gap:12px;
+}
+.problem-label{
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-3);margin-bottom:.25rem;
+}
+.problem-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:1.25rem 1.5rem;
+  display:flex;align-items:flex-start;gap:14px;
+  transition:border-color .2s, transform .2s;
+  cursor:default;
+}
+.problem-card:hover{border-color:var(--border-hi);transform:translateX(4px)}
+.prob-icon{
+  width:36px;height:36px;border-radius:9px;flex-shrink:0;
+  display:grid;place-items:center;font-size:1rem;
+}
+.prob-icon.red{background:rgba(247,111,111,.12);border:1px solid rgba(247,111,111,.2)}
+.prob-icon.amber{background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.2)}
+.prob-icon.blue{background:rgba(79,126,247,.12);border:1px solid rgba(79,126,247,.2)}
+.prob-icon.green{background:rgba(52,201,138,.12);border:1px solid rgba(52,201,138,.2)}
+.prob-text h4{font-size:.84rem;font-weight:600;color:var(--text);margin-bottom:2px}
+.prob-text p{font-size:.76rem;color:var(--text-2);line-height:1.5}
+.prob-arrow{
+  margin-left:auto;font-size:.8rem;color:var(--accent);
+  opacity:0;transform:translateX(-4px);transition:all .2s;flex-shrink:0;align-self:center;
+}
+.problem-card:hover .prob-arrow{opacity:1;transform:none}
+.solution-tag{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;
+  background:linear-gradient(135deg,rgba(79,126,247,.1),rgba(52,201,138,.07));
+  border:1px solid rgba(79,126,247,.2);
+  border-radius:var(--r);
+  font-size:.8rem;color:var(--text-2);
+  margin-top:4px;
+}
+.sol-badge{
+  background:var(--accent);color:#fff;
+  font-size:.68rem;font-weight:700;letter-spacing:.04em;
+  padding:2px 8px;border-radius:50px;text-transform:uppercase;flex-shrink:0;
+}
+
+/* ── SECTION BASE ── */
+section{padding:clamp(5rem,9vw,7rem) clamp(1.25rem,4vw,3.5rem)}
+.wrap{max-width:1200px;margin:0 auto}
+.sec-eyebrow{
+  font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.75rem;
+}
+.sec-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.2vw,2.9rem);
+  line-height:1.12;letter-spacing:-.02em;
+  color:var(--text);max-width:580px;margin-bottom:.9rem;
+}
+.sec-h2 em{font-style:italic;color:var(--accent)}
+.sec-p{font-size:.92rem;color:var(--text-2);max-width:520px;line-height:1.75}
+.sec-head{margin-bottom:3.5rem}
+
+/* ── MISSION BANNER ── */
+#mission{
+  padding:0;background:var(--bg-1);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.mission-inner{
+  max-width:1200px;margin:0 auto;
+  padding:clamp(3rem,6vw,5rem) clamp(1.25rem,4vw,3.5rem);
+  display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:center;
+}
+.mission-left .sec-eyebrow{margin-bottom:1rem}
+.mission-left h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,2.8vw,2.4rem);
+  line-height:1.15;letter-spacing:-.02em;color:var(--text);
+  margin-bottom:.75rem;
+}
+.mission-left p{font-size:.88rem;color:var(--text-2);line-height:1.75}
+.mission-pillars{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.pillar{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:1.5rem;
+  transition:all .2s;cursor:default;position:relative;overflow:hidden;
+}
+.pillar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  border-radius:2px 2px 0 0;
+}
+.pillar.p1::before{background:var(--accent)}
+.pillar.p2::before{background:var(--accent-2)}
+.pillar.p3::before{background:var(--accent-warm)}
+.pillar.p4::before{background:#b57af5}
+.pillar:hover{border-color:var(--border-hi);transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.pillar-ico{font-size:1.4rem;margin-bottom:.75rem;display:block}
+.pillar h3{font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
+.pillar p{font-size:.78rem;color:var(--text-2);line-height:1.6}
+
+/* ── AUDIENCE ── */
+#audience{background:var(--bg)}
+.aud-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+}
+.aud-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:2rem;
+  transition:all .25s;cursor:default;position:relative;overflow:hidden;
+}
+.aud-card::after{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%, var(--card-glow), transparent 65%);
+  opacity:0;transition:opacity .3s;
+}
+.aud-card:hover{border-color:var(--border-hi);transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.aud-card:hover::after{opacity:1}
+.a1{--card-glow:rgba(79,126,247,.12)}
+.a2{--card-glow:rgba(52,201,138,.1)}
+.a3{--card-glow:rgba(245,166,35,.1)}
+.a4{--card-glow:rgba(181,122,245,.1)}
+.aud-head{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:1.25rem;position:relative;z-index:1;
+}
+.aud-ico{
+  width:48px;height:48px;border-radius:12px;
+  display:grid;place-items:center;font-size:1.4rem;flex-shrink:0;
+}
+.a1 .aud-ico{background:rgba(79,126,247,.15);border:1px solid rgba(79,126,247,.25)}
+.a2 .aud-ico{background:rgba(52,201,138,.12);border:1px solid rgba(52,201,138,.25)}
+.a3 .aud-ico{background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.25)}
+.a4 .aud-ico{background:rgba(181,122,245,.12);border:1px solid rgba(181,122,245,.25)}
+.aud-title h3{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.aud-title span{font-size:.75rem;color:var(--text-3)}
+.aud-desc{font-size:.83rem;color:var(--text-2);line-height:1.7;margin-bottom:1.25rem;position:relative;z-index:1}
+.aud-features{
+  display:flex;flex-direction:column;gap:7px;
+  position:relative;z-index:1;
+}
+.aud-feat{
+  display:flex;align-items:center;gap:9px;
+  font-size:.78rem;color:var(--text-2);
+}
+.feat-check{
+  width:18px;height:18px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;font-size:.6rem;
+}
+.a1 .feat-check{background:rgba(79,126,247,.15);color:var(--accent)}
+.a2 .feat-check{background:rgba(52,201,138,.12);color:var(--accent-2)}
+.a3 .feat-check{background:rgba(245,166,35,.12);color:var(--accent-warm)}
+.a4 .feat-check{background:rgba(181,122,245,.12);color:#b57af5}
+
+/* ── MOAT ── */
+#moat{background:var(--bg-1)}
+.moat-layout{
+  display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:center;
+}
+.moat-quote{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.5rem,2.5vw,2rem);
+  line-height:1.3;color:var(--text);
+  border-left:3px solid var(--accent);
+  padding-left:1.5rem;margin-bottom:2rem;
+  font-style:italic;
+}
+.moat-quote span{color:var(--accent)}
+.moat-points{display:flex;flex-direction:column;gap:1px;margin-top:1.5rem}
+.moat-row{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 12px;
+  border:1px solid transparent;border-radius:10px;
+  transition:all .2s;cursor:default;
+}
+.moat-row:hover{background:rgba(255,255,255,.03);border-color:var(--border)}
+.moat-num{
+  width:26px;height:26px;border-radius:8px;flex-shrink:0;
+  background:rgba(79,126,247,.12);border:1px solid rgba(79,126,247,.2);
+  display:grid;place-items:center;
+  font-size:.7rem;font-weight:700;color:var(--accent);
+  margin-top:1px;
+}
+.moat-row h4{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.moat-row p{font-size:.78rem;color:var(--text-2);line-height:1.6}
+/* Moat right: comparison */
+.moat-compare{
+  background:var(--bg-card);border:1px solid var(--border-hi);
+  border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.5);
+}
+.cmp-head{
+  display:grid;grid-template-columns:1.2fr 1fr 1fr;
+  background:rgba(255,255,255,.03);
+  border-bottom:1px solid var(--border);
+}
+.cmp-head div{padding:12px 16px;font-size:.72rem;font-weight:700;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase}
+.cmp-head div:last-child{color:var(--accent)}
+.cmp-row{
+  display:grid;grid-template-columns:1.2fr 1fr 1fr;
+  border-bottom:1px solid var(--border);
+  transition:background .2s;
+}
+.cmp-row:last-child{border-bottom:none}
+.cmp-row:hover{background:rgba(255,255,255,.02)}
+.cmp-row div{
+  padding:12px 16px;font-size:.78rem;color:var(--text-2);
+  display:flex;align-items:center;gap:6px;
+}
+.cmp-row div:first-child{color:var(--text);font-weight:500}
+.cmp-no{color:#f76f6f !important}
+.cmp-yes{color:var(--accent-2) !important;font-weight:600}
+
+/* ── SERVICES ── */
+#services{background:var(--bg)}
+.svc-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;
+}
+.svc-card{
+  background:var(--bg-card);padding:2rem 1.75rem;
+  transition:background .25s;position:relative;overflow:hidden;cursor:default;
+}
+.svc-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%, var(--accent-glow), transparent 70%);
+  opacity:0;transition:opacity .3s;
+}
+.svc-card:hover{background:#121a27}
+.svc-card:hover::before{opacity:1}
+.svc-ico{
+  font-size:1.5rem;width:46px;height:46px;border-radius:11px;
+  border:1px solid var(--border-hi);background:rgba(255,255,255,.04);
+  display:grid;place-items:center;margin-bottom:1.25rem;
+}
+.svc-card h3{font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
+.svc-card p{font-size:.8rem;color:var(--text-2);line-height:1.65}
+.svc-arrow{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:1rem;font-size:.78rem;font-weight:600;color:var(--accent);
+  opacity:0;transform:translateX(-4px);transition:all .2s;
+}
+.svc-card:hover .svc-arrow{opacity:1;transform:none}
+
+/* ── STORY / CREDIBILITY ── */
+#story{background:var(--bg-1)}
+.story-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;
+}
+.story-timeline{display:flex;flex-direction:column;gap:0;position:relative;margin-top:2rem}
+.story-timeline::before{
+  content:'';position:absolute;left:17px;top:8px;bottom:8px;width:1px;
+  background:linear-gradient(to bottom, var(--accent), rgba(52,201,138,.4), transparent);
+}
+.tl-item{
+  display:flex;gap:16px;padding:0 0 2rem;
+  position:relative;
+}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  background:var(--bg-card);border:1px solid var(--border-hi);
+  display:grid;place-items:center;font-size:.85rem;
+  position:relative;z-index:1;
+  transition:all .2s;
+}
+.tl-item:hover .tl-dot{border-color:var(--accent);box-shadow:0 0 14px rgba(79,126,247,.3)}
+.tl-content{padding-top:6px}
+.tl-content h4{font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+.tl-content p{font-size:.78rem;color:var(--text-2);line-height:1.6}
+/* Story right: stats + testimonials */
+.stats-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;
+}
+.stat-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:1.35rem;
+  transition:all .2s;cursor:default;
+}
+.stat-card:hover{border-color:var(--border-hi);transform:translateY(-2px)}
+.stat-card:first-child{
+  grid-column:1/-1;
+  background:linear-gradient(135deg,rgba(79,126,247,.1),rgba(52,201,138,.06));
+  border-color:rgba(79,126,247,.25);
+}
+.stat-label{font-size:.68rem;color:var(--text-3);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.stat-val{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;color:var(--text);letter-spacing:-.03em;line-height:1;margin-bottom:.3rem;
+}
+.stat-val small{font-size:1.1rem;color:var(--text-2)}
+.stat-sub{font-size:.73rem;color:var(--text-2)}
+.stat-bar{height:3px;background:rgba(255,255,255,.07);border-radius:50px;margin-top:.9rem;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:50px}
+/* Testimonials */
+.testi-grid{display:flex;flex-direction:column;gap:10px}
+.testi{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:1.25rem;
+  transition:border-color .2s;
+}
+.testi:hover{border-color:var(--border-hi)}
+.testi-quote{font-size:.82rem;color:var(--text-2);line-height:1.65;margin-bottom:.85rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-av{
+  width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;font-size:.68rem;font-weight:700;
+}
+.testi-name{font-size:.78rem;font-weight:600;color:var(--text)}
+.testi-role{font-size:.7rem;color:var(--text-3)}
+.testi-stars{font-size:.65rem;color:var(--accent-warm);letter-spacing:1px;margin-bottom:2px}
+
+/* ── HOW IT WORKS ── */
+#how{background:var(--bg)}
+.steps-track{
+  position:relative;display:grid;
+  grid-template-columns:repeat(5,1fr);gap:0;margin-top:1rem;
+}
+.steps-track::before{
+  content:'';position:absolute;
+  top:27px;left:calc(10% + 14px);right:calc(10% + 14px);
+  height:1px;background:linear-gradient(90deg, var(--accent), rgba(52,201,138,.6));z-index:0;
+}
+.step{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0 .5rem;cursor:default;
+}
+.step-circle{
+  width:54px;height:54px;border-radius:50%;
+  border:1px solid var(--border-hi);background:var(--bg-card);
+  display:grid;place-items:center;
+  font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text-2);
+  margin-bottom:1.1rem;transition:all .3s;
+}
+.step:hover .step-circle{
+  border-color:var(--accent);color:var(--accent);
+  box-shadow:0 0 0 6px rgba(79,126,247,.1), 0 0 20px rgba(79,126,247,.2);
+  transform:scale(1.08);
+}
+.step-label{font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:.35rem}
+.step-desc{font-size:.73rem;color:var(--text-3);line-height:1.55}
+
+/* ── ROADMAP ── */
+#roadmap{background:var(--bg-1)}
+.roadmap-header{text-align:center;margin-bottom:3rem}
+.roadmap-header .sec-h2{margin:0 auto .9rem;text-align:center}
+.roadmap-header .sec-p{margin:0 auto;text-align:center}
+.roadmap-track{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.rm-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:1.5rem;
+  position:relative;overflow:hidden;transition:all .2s;cursor:default;
+}
+.rm-card:hover{border-color:var(--border-hi);transform:translateY(-2px)}
+.rm-card.active{border-color:rgba(79,126,247,.3);background:rgba(79,126,247,.06)}
+.rm-q{
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-3);margin-bottom:.75rem;
+}
+.rm-card.active .rm-q{color:var(--accent)}
+.rm-card h3{font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
+.rm-card p{font-size:.76rem;color:var(--text-2);line-height:1.6}
+.rm-status{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:.85rem;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 9px;border-radius:50px;
+}
+.rm-done{background:rgba(52,201,138,.1);color:var(--accent-2);border:1px solid rgba(52,201,138,.2)}
+.rm-now{background:rgba(79,126,247,.12);color:var(--accent);border:1px solid rgba(79,126,247,.25)}
+.rm-next{background:rgba(255,255,255,.05);color:var(--text-3);border:1px solid var(--border)}
+.rm-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start}
+.cta-features{display:flex;flex-direction:column;gap:10px;margin-top:2rem}
+.cta-feat{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--text-2)}
+.f-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.form-panel{
+  background:var(--bg-card);border:1px solid var(--border-hi);
+  border-radius:var(--r-xl);padding:2.25rem;
+  box-shadow:0 24px 64px rgba(0,0,0,.5);
+}
+.form-hd{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--text);margin-bottom:.25rem}
+.form-sub{font-size:.78rem;color:var(--text-3);margin-bottom:1.75rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fg label{font-size:.72rem;font-weight:700;color:var(--text-2);letter-spacing:.03em}
+.fg input,.fg select,.fg textarea{
+  background:rgba(255,255,255,.04);border:1px solid var(--border-hi);
+  border-radius:8px;padding:10px 13px;
+  font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--text);
+  outline:none;transition:border-color .2s, box-shadow .2s, background .2s;width:100%;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,126,247,.12);background:rgba(79,126,247,.04);
+}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--text-3)}
+.fg select{color:var(--text-2);cursor:pointer}
+.fg select option{background:var(--bg-1);color:var(--text)}
+.fg textarea{resize:vertical;min-height:80px}
+.form-submit{width:100%;border-radius:8px;padding:12px;font-size:.88rem;cursor:pointer;justify-content:center}
+.form-success{display:none;text-align:center;padding:2rem 1rem}
+.fs-check{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(52,201,138,.12);border:1px solid rgba(52,201,138,.3);
+  display:grid;place-items:center;font-size:1.4rem;color:var(--accent-2);
+  margin:0 auto 1rem;
+}
+.form-success h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--text);margin-bottom:.4rem}
+.form-success p{font-size:.82rem;color:var(--text-2)}
+
+/* ── FINAL CTA BANNER ── */
+#cta-banner{
+  background:var(--bg-1);
+  border-top:1px solid var(--border);
+  padding:clamp(4rem,8vw,6rem) clamp(1.25rem,4vw,3.5rem);
+}
+.cta-inner{
+  max-width:1200px;margin:0 auto;
+  background:linear-gradient(135deg,rgba(79,126,247,.12) 0%,rgba(52,201,138,.07) 100%);
+  border:1px solid rgba(79,126,247,.2);border-radius:24px;
+  padding:clamp(3rem,6vw,5rem);text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-inner::before{
+  content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+  width:400px;height:250px;
+  background:radial-gradient(ellipse, rgba(79,126,247,.15), transparent 70%);
+  pointer-events:none;
+}
+.cta-inner h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  line-height:1.1;letter-spacing:-.02em;color:var(--text);
+  margin:0 auto 1rem;max-width:640px;
+}
+.cta-inner h2 em{font-style:italic;color:var(--accent)}
+.cta-inner p{font-size:.92rem;color:var(--text-2);max-width:480px;margin:0 auto 2rem;line-height:1.7}
+.cta-btns{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg);border-top:1px solid var(--border);
+  padding:2rem clamp(1.25rem,4vw,3.5rem);
+}
+.foot-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.foot-logo{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--text-2)}
+footer p{font-size:.72rem;color:var(--text-3)}
+.foot-links{display:flex;gap:1.5rem}
+.foot-links a{font-size:.75rem;color:var(--text-3);transition:color .2s}
+.foot-links a:hover{color:var(--text-2)}
+
+/* ── MINDLY FRAMEWORK SECTION ── */
+.mf-steps{display:flex;flex-direction:column;gap:0;max-width:900px;margin:0 auto}
+.mf-step{display:grid;grid-template-columns:80px 1fr;gap:0;align-items:stretch}
+.mf-left{display:flex;flex-direction:column;align-items:center}
+.mf-num-wrap{display:flex;flex-direction:column;align-items:center;width:100%;height:100%}
+.mf-num{
+  width:54px;height:54px;border-radius:50%;flex-shrink:0;
+  background:var(--cb);border:1px solid rgba(255,255,255,.12);
+  display:grid;place-items:center;
+  font-family:'Playfair Display',serif;font-size:1rem;color:var(--c);font-weight:700;
+  box-shadow:0 0 20px var(--cb);
+  position:relative;z-index:1;
+}
+.mf-connector{flex:1;width:1px;background:linear-gradient(to bottom,var(--border-hi),transparent);margin:4px 0 0}
+.mf-card{
+  background:var(--bg-card);
+  border:1px solid var(--border-c,var(--border));
+  border-radius:var(--r-xl);
+  margin:0 0 16px 0;
+  overflow:hidden;
+  transition:all .25s;cursor:default;
+  position:relative;
+}
+.mf-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:100%;
+  background:radial-gradient(ellipse 70% 40% at 0% 50%, var(--accent-c,transparent), transparent 60%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.mf-card:hover{transform:translateX(4px);border-color:var(--border-c)}
+.mf-card:hover::before{opacity:1}
+.mf-card-inner{display:flex;gap:1.5rem;padding:1.75rem 2rem;align-items:flex-start}
+.mf-ico-wrap{
+  width:46px;height:46px;border-radius:12px;flex-shrink:0;
+  border:1px solid;display:grid;place-items:center;font-size:1.25rem;
+  margin-top:2px;
+}
+.mf-stage-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.mf-card-h{font-size:.96rem;font-weight:700;color:var(--text);margin-bottom:.5rem;line-height:1.25}
+.mf-card-p{font-size:.81rem;color:var(--text-2);line-height:1.7;margin-bottom:1rem}
+.mf-outcomes{display:flex;flex-wrap:wrap;gap:7px}
+.mf-tag{
+  font-size:.68rem;font-weight:600;color:var(--text-3);
+  border:1px solid var(--border);background:rgba(255,255,255,.02);
+  padding:3px 10px;border-radius:50px;
+}
+.mf-footer{margin-top:2.5rem}
+.mf-footer-inner{
+  background:linear-gradient(135deg,rgba(79,126,247,.08),rgba(52,201,138,.05));
+  border:1px solid rgba(79,126,247,.2);border-radius:var(--r-xl);
+  padding:1.75rem 2rem;
+  display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;
+}
+
+/* ── FOR YOU (schools/teachers/parents/students) ── */
+.fory-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.fory-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:2.25rem;
+  transition:all .25s;cursor:default;
+}
+.fory-card:hover{border-color:var(--border-hi);transform:translateY(-3px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.fory-badge{
+  display:inline-flex;align-items:center;
+  font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:3px 12px;border-radius:50px;border:1px solid;
+  margin-bottom:1.1rem;
+}
+.fory-headline{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;line-height:1.3;color:var(--text);
+  margin-bottom:.85rem;letter-spacing:-.01em;
+}
+.fory-desc{font-size:.82rem;color:var(--text-2);line-height:1.75;margin-bottom:1.5rem}
+.fory-list{display:flex;flex-direction:column;gap:10px;margin-bottom:1.75rem}
+.fory-item{display:flex;align-items:flex-start;gap:10px;font-size:.8rem;color:var(--text-2);line-height:1.55}
+.fory-item strong{color:var(--text);font-weight:600}
+.fory-check{font-size:.8rem;font-weight:700;flex-shrink:0;margin-top:1px}
+.fory-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:700;
+  border:1px solid;border-radius:50px;
+  padding:8px 18px;transition:all .2s;
+  background:transparent;
+}
+.fory-cta:hover{background:rgba(255,255,255,.04);transform:translateX(2px)}
+@media(max-width:800px){.fory-grid{grid-template-columns:1fr}}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .mission-inner{grid-template-columns:1fr}
+  .aud-grid{grid-template-columns:1fr}
+  .moat-layout{grid-template-columns:1fr}
+  .story-layout{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .steps-track{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .steps-track::before{display:none}
+  .roadmap-track{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  #problem .wrap > div{grid-template-columns:1fr}
+  #pilot .wrap > div{grid-template-columns:1fr}
+  .mf-step{grid-template-columns:60px 1fr}
+  .mf-footer-inner{flex-direction:column;text-align:center}
+  .fory-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .svc-grid{grid-template-columns:1fr}
+  .aud-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .stat-card:first-child{grid-column:1}
+  .steps-track{grid-template-columns:1fr}
+  .roadmap-track{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .mission-pillars{grid-template-columns:1fr}
+  .mf-card-inner{flex-direction:column;gap:1rem}
+  .mf-step{grid-template-columns:50px 1fr}
+  .mf-num{width:42px;height:42px;font-size:.85rem}
+  .fory-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <span class="logo-mark">M</span>
+    Mindly.ai
+  </a>
+  <div class="nav-links">
+    <a href="#problem">The Problem</a>
+    <a href="#mindly-framework">Framework</a>
+    <a href="#for-you">Who It's For</a>
+    <a href="#services">Programs</a>
+    <a href="#story">Our Story</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="#contact" class="btn btn-ghost">Schools →</a>
+    <a href="#contact" class="btn btn-accent">Book Demo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-aurora"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        India's AI Education Platform — Schools, Teachers &amp; Students
+      </div>
+      <h1 class="hero-h1">
+        Future Skills.<br>
+        AI Literacy.<br>
+        <em>Human Development.</em>
+      </h1>
+      <p class="hero-sub">
+        India's students deserve more than access to AI — they deserve to <strong style="color:var(--text);font-weight:600">understand</strong> it, <strong style="color:var(--text);font-weight:600">question</strong> it, and <strong style="color:var(--text);font-weight:600">lead</strong> with it.
+        Mindly.ai gives schools the structured framework to make that happen.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-accent btn-lg">Book a Free Demo →</a>
+        <a href="#audience" class="btn btn-ghost btn-lg">See Programs</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-badges">
+          <span class="t-badge">Now Accepting Pilot Schools</span>
+          <span class="t-badge">India-First Curriculum</span>
+          <span class="t-badge">CBSE · ICSE · State Boards</span>
+          <span class="t-badge">Ethics-First Design</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="problem-label">The problems schools face today</div>
+      <div class="problem-card">
+        <div class="prob-icon red">😵</div>
+        <div class="prob-text">
+          <h4>Students using AI without understanding it</h4>
+          <p>AI tools like ChatGPT are everywhere — but schools have no framework to teach safe, ethical use.</p>
+        </div>
+        <div class="prob-arrow">→</div>
+      </div>
+      <div class="problem-card">
+        <div class="prob-icon amber">👩‍🏫</div>
+        <div class="prob-text">
+          <h4>Teachers left behind by AI tools</h4>
+          <p>94% of teachers feel underprepared to integrate AI into their classrooms. No training, no support.</p>
+        </div>
+        <div class="prob-arrow">→</div>
+      </div>
+      <div class="problem-card">
+        <div class="prob-icon blue">🏫</div>
+        <div class="prob-text">
+          <h4>Schools have no AI policy or structure</h4>
+          <p>Institutions are reacting to AI instead of proactively building it into culture and curriculum.</p>
+        </div>
+        <div class="prob-arrow">→</div>
+      </div>
+      <div class="problem-card">
+        <div class="prob-icon green">🎯</div>
+        <div class="prob-text">
+          <h4>Future skills are not being taught</h4>
+          <p>Communication, critical thinking, and AI collaboration are the skills students will need. They're missing.</p>
+        </div>
+        <div class="prob-arrow">→</div>
+      </div>
+      <div class="solution-tag">
+        <span class="sol-badge">Solution</span>
+        Mindly.ai gives schools a complete, structured path from AI confusion to AI confidence.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM → SOLUTION NARRATIVE -->
+<section id="problem" style="background:var(--bg-1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;max-width:1200px;margin:0 auto;">
+      <!-- THE PROBLEM -->
+      <div>
+        <div class="sec-eyebrow reveal">The Education Crisis</div>
+        <h2 class="sec-h2 reveal">AI is already in the classroom.<br><em>Schools aren't ready.</em></h2>
+        <p class="sec-p reveal" style="margin-bottom:2.5rem">Every week that passes without a plan is a week students are left to figure it out alone.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="prob-crisis reveal" style="display:flex;align-items:flex-start;gap:16px;padding:1.25rem 1.5rem;background:rgba(247,111,111,.05);border:1px solid rgba(247,111,111,.15);border-radius:var(--r-lg);">
+            <span style="font-size:1.3rem;flex-shrink:0;margin-top:2px">📱</span>
+            <div>
+              <h4 style="font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:4px">Students using AI without understanding it</h4>
+              <p style="font-size:.79rem;color:var(--text-2);line-height:1.6">ChatGPT and AI tools are in every student's pocket. Schools have no framework, no guidance, no policy.</p>
+            </div>
+          </div>
+          <div class="prob-crisis reveal" style="display:flex;align-items:flex-start;gap:16px;padding:1.25rem 1.5rem;background:rgba(245,166,35,.05);border:1px solid rgba(245,166,35,.15);border-radius:var(--r-lg);">
+            <span style="font-size:1.3rem;flex-shrink:0;margin-top:2px">👩‍🏫</span>
+            <div>
+              <h4 style="font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:4px">Teachers struggling to keep up</h4>
+              <p style="font-size:.79rem;color:var(--text-2);line-height:1.6">94% of educators feel underprepared to teach AI. They're expected to guide students through technology they've never been trained on.</p>
+            </div>
+          </div>
+          <div class="prob-crisis reveal" style="display:flex;align-items:flex-start;gap:16px;padding:1.25rem 1.5rem;background:rgba(79,126,247,.05);border:1px solid rgba(79,126,247,.15);border-radius:var(--r-lg);">
+            <span style="font-size:1.3rem;flex-shrink:0;margin-top:2px">🏫</span>
+            <div>
+              <h4 style="font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:4px">Schools lack AI implementation frameworks</h4>
+              <p style="font-size:.79rem;color:var(--text-2);line-height:1.6">No policy. No roadmap. No structure. Institutions are reacting to AI instead of proactively building for it.</p>
+            </div>
+          </div>
+          <div class="prob-crisis reveal" style="display:flex;align-items:flex-start;gap:16px;padding:1.25rem 1.5rem;background:rgba(52,201,138,.05);border:1px solid rgba(52,201,138,.15);border-radius:var(--r-lg);">
+            <span style="font-size:1.3rem;flex-shrink:0;margin-top:2px">🧠</span>
+            <div>
+              <h4 style="font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:4px">Critical thinking and communication declining</h4>
+              <p style="font-size:.79rem;color:var(--text-2);line-height:1.6">As AI does more of the thinking, the irreplaceable human skills — reasoning, creativity, communication — are going untrained.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- HOW MINDLY SOLVES IT -->
+      <div>
+        <div class="sec-eyebrow reveal" style="color:var(--accent-2)">How Mindly.ai Solves It</div>
+        <h2 class="sec-h2 reveal" style="color:var(--text)">A complete system,<br><em>not just a workshop.</em></h2>
+        <p class="sec-p reveal" style="margin-bottom:2.5rem">Each problem maps to a specific Mindly.ai program. Nothing is left unaddressed.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="sol-item reveal" style="display:flex;align-items:center;gap:16px;padding:1.1rem 1.4rem;background:var(--bg-card);border:1px solid rgba(52,201,138,.2);border-radius:var(--r-lg);">
+            <span style="width:32px;height:32px;border-radius:8px;background:rgba(52,201,138,.15);display:grid;place-items:center;font-size:.8rem;flex-shrink:0;color:var(--accent-2);font-weight:700">✓</span>
+            <div>
+              <div style="font-size:.82rem;font-weight:700;color:var(--text)">Student AI Literacy Program</div>
+              <div style="font-size:.74rem;color:var(--text-2)">Structured curriculum from Grade 5–12, age-appropriate and ethics-first</div>
+            </div>
+          </div>
+          <div class="sol-item reveal" style="display:flex;align-items:center;gap:16px;padding:1.1rem 1.4rem;background:var(--bg-card);border:1px solid rgba(52,201,138,.2);border-radius:var(--r-lg);">
+            <span style="width:32px;height:32px;border-radius:8px;background:rgba(52,201,138,.15);display:grid;place-items:center;font-size:.8rem;flex-shrink:0;color:var(--accent-2);font-weight:700">✓</span>
+            <div>
+              <div style="font-size:.82rem;font-weight:700;color:var(--text)">Teacher AI Workshops</div>
+              <div style="font-size:.74rem;color:var(--text-2)">Practical hands-on training; no tech background required</div>
+            </div>
+          </div>
+          <div class="sol-item reveal" style="display:flex;align-items:center;gap:16px;padding:1.1rem 1.4rem;background:var(--bg-card);border:1px solid rgba(52,201,138,.2);border-radius:var(--r-lg);">
+            <span style="width:32px;height:32px;border-radius:8px;background:rgba(52,201,138,.15);display:grid;place-items:center;font-size:.8rem;flex-shrink:0;color:var(--accent-2);font-weight:700">✓</span>
+            <div>
+              <div style="font-size:.82rem;font-weight:700;color:var(--text)">School AI Readiness Assessment</div>
+              <div style="font-size:.74rem;color:var(--text-2)">Diagnose exactly where your school stands and what to build next</div>
+            </div>
+          </div>
+          <div class="sol-item reveal" style="display:flex;align-items:center;gap:16px;padding:1.1rem 1.4rem;background:var(--bg-card);border:1px solid rgba(52,201,138,.2);border-radius:var(--r-lg);">
+            <span style="width:32px;height:32px;border-radius:8px;background:rgba(52,201,138,.15);display:grid;place-items:center;font-size:.8rem;flex-shrink:0;color:var(--accent-2);font-weight:700">✓</span>
+            <div>
+              <div style="font-size:.82rem;font-weight:700;color:var(--text)">Critical Thinking &amp; Communication Track</div>
+              <div style="font-size:.74rem;color:var(--text-2)">Training the human skills that AI can't replace</div>
+            </div>
+          </div>
+          <div class="sol-item reveal" style="display:flex;align-items:center;gap:16px;padding:1.1rem 1.4rem;background:var(--bg-card);border:1px solid rgba(52,201,138,.2);border-radius:var(--r-lg);">
+            <span style="width:32px;height:32px;border-radius:8px;background:rgba(52,201,138,.15);display:grid;place-items:center;font-size:.8rem;flex-shrink:0;color:var(--accent-2);font-weight:700">✓</span>
+            <div>
+              <div style="font-size:.82rem;font-weight:700;color:var(--text)">Parent Guidance Sessions</div>
+              <div style="font-size:.74rem;color:var(--text-2)">Helping families guide healthy AI habits at home</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal" style="margin-top:1.75rem;padding:1.25rem 1.5rem;background:linear-gradient(135deg,rgba(79,126,247,.1),rgba(52,201,138,.07));border:1px solid rgba(79,126,247,.25);border-radius:var(--r-lg);font-size:.82rem;color:var(--text-2);line-height:1.65">
+          <span style="color:var(--text);font-weight:600">The result:</span> Schools go from AI confusion to AI confidence — in as little as 2 weeks.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="mission-inner">
+    <div class="mission-left reveal">
+      <div class="sec-eyebrow">Our Mission</div>
+      <h2>Not just AI tools.<br><em style="font-style:italic;color:var(--accent)">AI wisdom.</em></h2>
+      <p style="margin-top:.75rem">We believe every student in India deserves to understand, use, and shape AI — not just consume it. We don't sell software. We build the human skills that make AI meaningful.</p>
+    </div>
+    <div class="mission-pillars">
+      <div class="pillar p1 reveal">
+        <span class="pillar-ico">🇮🇳</span>
+        <h3>Indian Education Focus</h3>
+        <p>Built around CBSE, ICSE, and state board contexts. Not a Western product adapted — designed from scratch for India.</p>
+      </div>
+      <div class="pillar p2 reveal">
+        <span class="pillar-ico">🤝</span>
+        <h3>AI + Human Skills</h3>
+        <p>We pair AI literacy with critical thinking, communication, and creativity — the irreplaceable human edge.</p>
+      </div>
+      <div class="pillar p3 reveal">
+        <span class="pillar-ico">🏫</span>
+        <h3>Whole-School Ecosystem</h3>
+        <p>Students, teachers, parents, and principals — we transform the entire school, not just one classroom.</p>
+      </div>
+      <div class="pillar p4 reveal">
+        <span class="pillar-ico">⚖️</span>
+        <h3>Ethics First</h3>
+        <p>Responsible AI use isn't a module. It's the foundation every program is built on, from Grade 5 to Grade 12.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINDLY FRAMEWORK -->
+<section id="mindly-framework" style="background:var(--bg-1);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;max-width:700px;margin:0 auto 3.5rem">
+      <div class="sec-eyebrow">The Mindly.ai Method</div>
+      <h2 class="sec-h2" style="margin:0 auto .9rem;text-align:center">The 5-Step Mindly Framework</h2>
+      <p class="sec-p" style="margin:0 auto;text-align:center">Every Mindly.ai school program follows five progressive stages — building from first awareness all the way to confident, future-ready AI leadership.</p>
+    </div>
+
+    <!-- Step-by-step vertical layout with connector lines -->
+    <div class="mf-steps">
+      <div class="mf-step reveal">
+        <div class="mf-left">
+          <div class="mf-num-wrap">
+            <div class="mf-num" style="--c:#4f7ef7;--cb:rgba(79,126,247,.15)">01</div>
+            <div class="mf-connector"></div>
+          </div>
+        </div>
+        <div class="mf-card" style="--accent-c:rgba(79,126,247,.18);--border-c:rgba(79,126,247,.22)">
+          <div class="mf-card-inner">
+            <div class="mf-ico-wrap" style="background:rgba(79,126,247,.12);border-color:rgba(79,126,247,.25)">🌱</div>
+            <div>
+              <div class="mf-stage-label" style="color:#4f7ef7">Stage 1 — Awareness</div>
+              <h3 class="mf-card-h">Understanding AI in the Real World</h3>
+              <p class="mf-card-p">Students and teachers develop a grounded, honest understanding of what AI is, what it isn't, and how it already shapes everyday life in India — from healthcare to agriculture to entertainment.</p>
+              <div class="mf-outcomes">
+                <span class="mf-tag">What is AI?</span>
+                <span class="mf-tag">AI in India today</span>
+                <span class="mf-tag">Myths vs reality</span>
+                <span class="mf-tag">Opportunities &amp; risks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mf-step reveal">
+        <div class="mf-left">
+          <div class="mf-num-wrap">
+            <div class="mf-num" style="--c:#34c98a;--cb:rgba(52,201,138,.12)">02</div>
+            <div class="mf-connector"></div>
+          </div>
+        </div>
+        <div class="mf-card" style="--accent-c:rgba(52,201,138,.13);--border-c:rgba(52,201,138,.22)">
+          <div class="mf-card-inner">
+            <div class="mf-ico-wrap" style="background:rgba(52,201,138,.1);border-color:rgba(52,201,138,.25)">🤖</div>
+            <div>
+              <div class="mf-stage-label" style="color:#34c98a">Stage 2 — AI Literacy</div>
+              <h3 class="mf-card-h">Using AI Tools Responsibly</h3>
+              <p class="mf-card-p">Hands-on practice with AI tools — understanding how they work, how to use them effectively and safely, and how to critically evaluate what AI generates versus what humans must verify.</p>
+              <div class="mf-outcomes">
+                <span class="mf-tag">Prompt engineering basics</span>
+                <span class="mf-tag">AI tool literacy</span>
+                <span class="mf-tag">Fact-checking AI output</span>
+                <span class="mf-tag">Digital safety</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mf-step reveal">
+        <div class="mf-left">
+          <div class="mf-num-wrap">
+            <div class="mf-num" style="--c:#f5a623;--cb:rgba(245,166,35,.12)">03</div>
+            <div class="mf-connector"></div>
+          </div>
+        </div>
+        <div class="mf-card" style="--accent-c:rgba(245,166,35,.12);--border-c:rgba(245,166,35,.22)">
+          <div class="mf-card-inner">
+            <div class="mf-ico-wrap" style="background:rgba(245,166,35,.1);border-color:rgba(245,166,35,.25)">🧠</div>
+            <div>
+              <div class="mf-stage-label" style="color:#f5a623">Stage 3 — Critical Thinking</div>
+              <h3 class="mf-card-h">Thinking Independently in an AI World</h3>
+              <p class="mf-card-p">The skill AI can never replace. Students learn to question AI outputs, recognise algorithmic bias, distinguish evidence from persuasion, and form independent views even when AI suggests an answer.</p>
+              <div class="mf-outcomes">
+                <span class="mf-tag">Questioning AI outputs</span>
+                <span class="mf-tag">Bias recognition</span>
+                <span class="mf-tag">Logical reasoning</span>
+                <span class="mf-tag">Ethical dilemmas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mf-step reveal">
+        <div class="mf-left">
+          <div class="mf-num-wrap">
+            <div class="mf-num" style="--c:#b57af5;--cb:rgba(181,122,245,.12)">04</div>
+            <div class="mf-connector"></div>
+          </div>
+        </div>
+        <div class="mf-card" style="--accent-c:rgba(181,122,245,.12);--border-c:rgba(181,122,245,.22)">
+          <div class="mf-card-inner">
+            <div class="mf-ico-wrap" style="background:rgba(181,122,245,.1);border-color:rgba(181,122,245,.25)">💬</div>
+            <div>
+              <div class="mf-stage-label" style="color:#b57af5">Stage 4 — Communication &amp; Collaboration</div>
+              <h3 class="mf-card-h">The Human Edge in an AI Era</h3>
+              <p class="mf-card-p">As AI automates writing and analysis, human expression, empathy, and collaboration become more valuable than ever. This stage trains the irreplaceable skills that define human contribution.</p>
+              <div class="mf-outcomes">
+                <span class="mf-tag">Structured expression</span>
+                <span class="mf-tag">Active listening</span>
+                <span class="mf-tag">Team problem-solving</span>
+                <span class="mf-tag">Emotional intelligence</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mf-step reveal">
+        <div class="mf-left">
+          <div class="mf-num-wrap">
+            <div class="mf-num" style="--c:#f76f6f;--cb:rgba(247,111,111,.12)">05</div>
+            <!-- No connector on last -->
+          </div>
+        </div>
+        <div class="mf-card" style="--accent-c:rgba(247,111,111,.12);--border-c:rgba(247,111,111,.22)">
+          <div class="mf-card-inner">
+            <div class="mf-ico-wrap" style="background:rgba(247,111,111,.1);border-color:rgba(247,111,111,.25)">🚀</div>
+            <div>
+              <div class="mf-stage-label" style="color:#f76f6f">Stage 5 — Future Career Readiness</div>
+              <h3 class="mf-card-h">Leading in a World Shaped by AI</h3>
+              <p class="mf-card-p">Students explore how AI is transforming careers, identify where human judgment will always be essential, and map their own strengths to the opportunities ahead — including jobs that don't yet exist.</p>
+              <div class="mf-outcomes">
+                <span class="mf-tag">Career landscape mapping</span>
+                <span class="mf-tag">Human-AI collaboration</span>
+                <span class="mf-tag">Entrepreneurial mindset</span>
+                <span class="mf-tag">Personal AI strategy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mf-footer reveal">
+      <div class="mf-footer-inner">
+        <div style="font-size:.82rem;color:var(--text-2);line-height:1.7">Every Mindly.ai school program is mapped to one or more stages of this framework — so schools know exactly where students stand and what to build next.</div>
+        <a href="#contact" class="btn btn-accent">Apply for a Pilot Spot →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR SCHOOLS, TEACHERS, PARENTS AND STUDENTS -->
+<section id="for-you" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;max-width:680px;margin:0 auto 3.5rem">
+      <div class="sec-eyebrow">Who We Serve</div>
+      <h2 class="sec-h2" style="margin:0 auto .9rem;text-align:center">For Schools, Teachers,<br>Parents, <em>and Students.</em></h2>
+      <p class="sec-p" style="margin:0 auto;text-align:center">AI is transforming every role in education simultaneously. Mindly.ai is the only program that addresses all four — because real change requires the whole community.</p>
+    </div>
+
+    <!-- Four large audience cards in 2x2 grid with clear value props per audience -->
+    <div class="fory-grid">
+
+      <div class="fory-card fory-schools reveal">
+        <div class="fory-badge" style="background:rgba(79,126,247,.1);border-color:rgba(79,126,247,.25);color:#4f7ef7">For Schools &amp; Leadership</div>
+        <div class="fory-headline">Become an AI-forward institution before your peers do.</div>
+        <p class="fory-desc">Parents are actively choosing schools that take AI education seriously. Mindly.ai helps you build the policy, culture, and curriculum infrastructure to become that school — with a clear framework and visible results.</p>
+        <div class="fory-list">
+          <div class="fory-item"><span class="fory-check" style="color:#4f7ef7">→</span><div><strong>School AI Readiness Assessment</strong> — know exactly where you stand</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#4f7ef7">→</span><div><strong>AI Policy &amp; Governance Framework</strong> — clear rules that protect and enable</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#4f7ef7">→</span><div><strong>Whole-School Rollout</strong> — from Grade 5 to staff to parent community</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#4f7ef7">→</span><div><strong>Progress Reporting</strong> — evidence of impact you can share with parents &amp; trustees</div></div>
+        </div>
+        <a href="#contact" class="fory-cta" style="border-color:rgba(79,126,247,.3);color:#4f7ef7">Book a School Demo →</a>
+      </div>
+
+      <div class="fory-card fory-teachers reveal">
+        <div class="fory-badge" style="background:rgba(52,201,138,.1);border-color:rgba(52,201,138,.25);color:#34c98a">For Teachers</div>
+        <div class="fory-headline">Go from uncertain about AI to confident in your classroom.</div>
+        <p class="fory-desc">You don't need a tech background. You need a framework, hands-on practice, and the confidence to guide students through AI questions you'll actually face. That's what our teacher workshops deliver.</p>
+        <div class="fory-list">
+          <div class="fory-item"><span class="fory-check" style="color:#34c98a">→</span><div><strong>Practical AI Tools Training</strong> — tools you'll actually use in lessons</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#34c98a">→</span><div><strong>AI in Lesson Planning</strong> — integrate AI meaningfully across subjects</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#34c98a">→</span><div><strong>Classroom Discussion Guides</strong> — handle the AI questions students are already asking</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#34c98a">→</span><div><strong>No Tech Background Required</strong> — designed for all subject teachers</div></div>
+        </div>
+        <a href="#contact" class="fory-cta" style="border-color:rgba(52,201,138,.3);color:#34c98a">Request Teacher Workshop Info →</a>
+      </div>
+
+      <div class="fory-card fory-parents reveal">
+        <div class="fory-badge" style="background:rgba(245,166,35,.1);border-color:rgba(245,166,35,.25);color:#f5a623">For Parents</div>
+        <div class="fory-headline">Understand what AI means for your child's future.</div>
+        <p class="fory-desc">Your child is already using AI tools — in school and at home. Our parent sessions cut through the noise, answer the real questions, and give you practical guidance for raising AI-smart kids in a changing world.</p>
+        <div class="fory-list">
+          <div class="fory-item"><span class="fory-check" style="color:#f5a623">→</span><div><strong>AI Impact on Careers</strong> — what will jobs look like when your child graduates?</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#f5a623">→</span><div><strong>Safe AI Habits at Home</strong> — practical guidance on healthy AI use</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#f5a623">→</span><div><strong>Digital Wellbeing</strong> — screen time, AI dependency, and balance</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#f5a623">→</span><div><strong>How to Talk About AI</strong> — conversations that build trust, not fear</div></div>
+        </div>
+        <a href="#contact" class="fory-cta" style="border-color:rgba(245,166,35,.3);color:#f5a623">Ask Your School to Partner →</a>
+      </div>
+
+      <div class="fory-card fory-students reveal">
+        <div class="fory-badge" style="background:rgba(181,122,245,.1);border-color:rgba(181,122,245,.25);color:#b57af5">For Students</div>
+        <div class="fory-headline">Don't just use AI. Understand it, question it, lead with it.</div>
+        <p class="fory-desc">AI is already part of your world. Mindly.ai gives you the skills that matter most: how to use AI well, how to think when AI is wrong, and how to build a future where your human skills make you irreplaceable.</p>
+        <div class="fory-list">
+          <div class="fory-item"><span class="fory-check" style="color:#b57af5">→</span><div><strong>AI Literacy Curriculum</strong> — Grade 5 to Grade 12, age-appropriate</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#b57af5">→</span><div><strong>Critical Thinking Tracks</strong> — the skill AI cannot replace or simulate</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#b57af5">→</span><div><strong>AI Ethics &amp; Digital Safety</strong> — navigate AI responsibly and safely</div></div>
+          <div class="fory-item"><span class="fory-check" style="color:#b57af5">→</span><div><strong>Career Readiness</strong> — map your strengths to the AI-shaped future</div></div>
+        </div>
+        <a href="#contact" class="fory-cta" style="border-color:rgba(181,122,245,.3);color:#b57af5">Tell Your School About Mindly.ai →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MOAT -->
+<section id="moat">
+  <div class="wrap">
+    <div class="moat-layout">
+      <div>
+        <div class="sec-eyebrow reveal">Why Mindly.ai Can't Be Copied</div>
+        <blockquote class="moat-quote reveal">
+          "Any AI company can run a workshop.<br>
+          Only <span>Mindly.ai</span> can do what we do."
+        </blockquote>
+        <p class="sec-p reveal">Our moat isn't technology. It's the combination of deep India-specific context, a whole-school ecosystem approach, and a human-skills framework that generic AI startups can't replicate.</p>
+        <div class="moat-points">
+          <div class="moat-row reveal">
+            <div class="moat-num">1</div>
+            <div>
+              <h4>India-First Curriculum Design</h4>
+              <p>Built around CBSE/ICSE realities, Indian cultural context, regional languages, and the specific pressures Indian students and teachers face. Not a copy of Western EdTech.</p>
+            </div>
+          </div>
+          <div class="moat-row reveal">
+            <div class="moat-num">2</div>
+            <div>
+              <h4>Whole-School Ecosystem Model</h4>
+              <p>We serve students, teachers, parents, and management simultaneously. No single-audience competitor can compete with multi-stakeholder transformation.</p>
+            </div>
+          </div>
+          <div class="moat-row reveal">
+            <div class="moat-num">3</div>
+            <div>
+              <h4>AI + Human Skills Framework</h4>
+              <p>Our unique model pairs AI literacy with critical thinking, communication, and emotional intelligence — the skills that remain irreplaceable even as AI advances.</p>
+            </div>
+          </div>
+          <div class="moat-row reveal">
+            <div class="moat-num">4</div>
+            <div>
+              <h4>Teacher Training Infrastructure</h4>
+              <p>We've built the only India-specific framework for helping teachers become confident AI educators — without needing a technology background.</p>
+            </div>
+          </div>
+          <div class="moat-row reveal">
+            <div class="moat-num">5</div>
+            <div>
+              <h4>Personalized Student Growth System</h4>
+              <p>Each school gets a customised program mapped to their grade levels, board curriculum, and student demographics — not a one-size-fits-all product.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="moat-compare reveal">
+        <div class="cmp-head">
+          <div>Feature</div>
+          <div>Generic AI Startup</div>
+          <div>Mindly.ai</div>
+        </div>
+        <div class="cmp-row">
+          <div>India-Specific Curriculum</div>
+          <div class="cmp-no">✗ No</div>
+          <div class="cmp-yes">✓ Yes</div>
+        </div>
+        <div class="cmp-row">
+          <div>Teacher Training Framework</div>
+          <div class="cmp-no">✗ Rarely</div>
+          <div class="cmp-yes">✓ Core Program</div>
+        </div>
+        <div class="cmp-row">
+          <div>Parent Education Sessions</div>
+          <div class="cmp-no">✗ Never</div>
+          <div class="cmp-yes">✓ Always Included</div>
+        </div>
+        <div class="cmp-row">
+          <div>School Policy Support</div>
+          <div class="cmp-no">✗ Not offered</div>
+          <div class="cmp-yes">✓ Included</div>
+        </div>
+        <div class="cmp-row">
+          <div>Ethics-First Design</div>
+          <div class="cmp-no">✗ Afterthought</div>
+          <div class="cmp-yes">✓ Foundation</div>
+        </div>
+        <div class="cmp-row">
+          <div>Whole-School Ecosystem</div>
+          <div class="cmp-no">✗ One audience</div>
+          <div class="cmp-yes">✓ All stakeholders</div>
+        </div>
+        <div class="cmp-row">
+          <div>Post-Workshop Support</div>
+          <div class="cmp-no">✗ Disappear</div>
+          <div class="cmp-yes">✓ Ongoing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Programs</div>
+      <h2 class="sec-h2">Everything a school needs<br>for AI education</h2>
+      <p class="sec-p">Purpose-built programs for students, teachers, and institutions — not generic tech training.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-ico">🧠</div>
+        <h3>School AI Awareness Programs</h3>
+        <p>School-wide kick-off sessions that create a shared language around AI — for students, staff, and management. The foundation every school needs first.</p>
+        <span class="svc-arrow">Learn more →</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">👩‍🏫</div>
+        <h3>Teacher AI Workshops</h3>
+        <p>Hands-on training so teachers confidently integrate AI tools into lesson plans, assessments, and personalised learning — no tech background required.</p>
+        <span class="svc-arrow">Learn more →</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">🎒</div>
+        <h3>Student Future Skills Training</h3>
+        <p>Structured curriculum tracks building real AI literacy, critical thinking, and communication skills — the future-ready skills for Grades 5–12.</p>
+        <span class="svc-arrow">Learn more →</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">📋</div>
+        <h3>AI Readiness Assessments</h3>
+        <p>A diagnostic deep-dive into your school's current AI readiness — students, teachers, infrastructure, and policy — with a clear action plan as output.</p>
+        <span class="svc-arrow">Learn more →</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">👨‍👩‍👧</div>
+        <h3>Parent Guidance Sessions</h3>
+        <p>Dedicated workshops helping families understand what AI means for their child's future — and how to guide healthy, responsible AI habits at home.</p>
+        <span class="svc-arrow">Learn more →</span>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-ico">✦</div>
+        <h3>Custom School Programs</h3>
+        <p>Bespoke programs aligned to your board curriculum, student demographics, and institutional goals. Fully built around your school.</p>
+        <span class="svc-arrow">Talk to us →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE HELP + PILOT -->
+<section id="pilot" style="background:var(--bg-1);border-top:1px solid var(--border)">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:center;">
+      <div>
+        <div class="sec-eyebrow reveal">Who We Help</div>
+        <h2 class="sec-h2 reveal">Built for schools that want to<br><em>lead, not just react.</em></h2>
+        <p class="sec-p reveal" style="margin-bottom:2rem">Mindly.ai works with schools across India that share one belief: their students deserve to understand the world they're growing up in. Whether you're a progressive CBSE school in a metro or a government-affiliated board school in a Tier-2 city, we adapt to your context.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;" class="reveal">
+          <div style="padding:1.1rem 1.25rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);">
+            <div style="font-size:1.1rem;margin-bottom:.5rem">🏫</div>
+            <div style="font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:3px">CBSE &amp; ICSE Schools</div>
+            <div style="font-size:.74rem;color:var(--text-2)">Aligned to board curriculum. Plug-in ready.</div>
+          </div>
+          <div style="padding:1.1rem 1.25rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);">
+            <div style="font-size:1.1rem;margin-bottom:.5rem">🏛️</div>
+            <div style="font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:3px">State Board Schools</div>
+            <div style="font-size:.74rem;color:var(--text-2)">Regional language support. India-first design.</div>
+          </div>
+          <div style="padding:1.1rem 1.25rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);">
+            <div style="font-size:1.1rem;margin-bottom:.5rem">🏢</div>
+            <div style="font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:3px">Multi-School Trusts</div>
+            <div style="font-size:.74rem;color:var(--text-2)">Scale across your entire network with one plan.</div>
+          </div>
+          <div style="padding:1.1rem 1.25rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);">
+            <div style="font-size:1.1rem;margin-bottom:.5rem">🌱</div>
+            <div style="font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:3px">Early-Stage Adopters</div>
+            <div style="font-size:.74rem;color:var(--text-2)">No prior AI program? Perfect. We start from zero.</div>
+          </div>
+        </div>
+      </div>
+      <!-- PILOT PROGRAM CALLOUT -->
+      <div class="reveal">
+        <div style="background:linear-gradient(145deg,rgba(79,126,247,.12),rgba(52,201,138,.07));border:1px solid rgba(79,126,247,.25);border-radius:var(--r-xl);padding:2.5rem;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(79,126,247,.15),transparent 70%);pointer-events:none"></div>
+          <div style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:inline-flex;align-items:center;gap:6px;background:rgba(79,126,247,.1);border:1px solid rgba(79,126,247,.2);padding:3px 12px;border-radius:50px">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite"></span>
+            Pilot Program — Now Open
+          </div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text);line-height:1.2;margin-bottom:.75rem">Join the<br>Mindly.ai Pilot</h3>
+          <p style="font-size:.82rem;color:var(--text-2);line-height:1.65;margin-bottom:1.5rem">We're onboarding a small cohort of forward-thinking schools for our 2026 national pilot. Pilot schools receive deeply subsidised rates, direct founder access, and priority support.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:1.75rem">
+            <div style="display:flex;align-items:center;gap:10px;font-size:.79rem;color:var(--text-2)"><span style="color:var(--accent-2);font-weight:700">✓</span>Subsidised pilot pricing</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.79rem;color:var(--text-2)"><span style="color:var(--accent-2);font-weight:700">✓</span>Direct access to Mindly.ai founders</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.79rem;color:var(--text-2)"><span style="color:var(--accent-2);font-weight:700">✓</span>Shape the next version of the curriculum</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.79rem;color:var(--text-2)"><span style="color:var(--accent-2);font-weight:700">✓</span>Small cohort — more personal support</div>
+          </div>
+          <a href="#contact" class="btn btn-accent btn-lg" style="width:100%;justify-content:center;border-radius:10px">Apply for a Pilot Spot →</a>
+          <p style="font-size:.7rem;color:var(--text-3);text-align:center;margin-top:.75rem">No commitment required. 30-minute call to start.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY + CREDIBILITY -->
+<section id="story">
+  <div class="wrap">
+    <div class="story-layout">
+      <div>
+        <div class="sec-eyebrow reveal">Our Story</div>
+        <h2 class="sec-h2 reveal">Why we started<br><em>Mindly.ai</em></h2>
+        <p class="sec-p reveal">We saw students using AI without guidance, teachers without training, and schools without a plan. We built what didn't exist: an AI education platform designed from the ground up for Indian schools.</p>
+        <div class="story-timeline">
+          <div class="tl-item reveal">
+            <div class="tl-dot">🔍</div>
+            <div class="tl-content">
+              <h4>The Problem We Saw</h4>
+              <p>Indian schools were facing an AI revolution with zero preparation. No curriculum, no teacher training, no policy. Students were already using ChatGPT — completely unsupervised.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot">💡</div>
+            <div class="tl-content">
+              <h4>The Gap We Identified</h4>
+              <p>Existing EdTech was either generic international content or pure coding platforms. Nobody was building structured AI literacy with ethics and human skills at the centre.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot">🚀</div>
+            <div class="tl-content">
+              <h4>What We Built</h4>
+              <p>A complete school transformation platform — workshops for students, training for teachers, guidance for parents, and frameworks for institutions. India-specific. Ethics-first.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot">📍</div>
+            <div class="tl-content">
+              <h4>Where We Are Now</h4>
+              <p>Building our first cohort of pilot schools across India. Running discovery calls, refining our framework with real school feedback, and partnering with forward-thinking institutions who want to lead on AI education.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot">🌟</div>
+            <div class="tl-content">
+              <h4>Our Vision</h4>
+              <p>Every school in India — public and private — has a structured, ethical AI education program. India leads the world not just in AI talent, but in AI wisdom.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="stats-grid reveal">
+          <div class="stat-card">
+            <div class="stat-label">Our North Star Metric</div>
+            <div class="stat-val" style="font-size:1.6rem;line-height:1.2">AI-confident<br>schools</div>
+            <div class="stat-sub" style="margin-top:.5rem">Institutions where students, teachers, and parents all understand, question, and use AI — with purpose and responsibility.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pilot Status</div>
+            <div class="stat-val" style="font-size:1.6rem">Open</div>
+            <div class="stat-sub">Now onboarding pilot schools across India</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Framework</div>
+            <div class="stat-val" style="font-size:1.6rem">5-Stage</div>
+            <div class="stat-sub">Awareness → AI Literacy → Critical Thinking → Communication → Career Readiness</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Boards Covered</div>
+            <div class="stat-val" style="font-size:1.6rem">All</div>
+            <div class="stat-sub">CBSE · ICSE · State Boards — aligned to Indian education context</div>
+          </div>
+        </div>
+        <div class="testi-grid">
+          <div class="testi reveal">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"Mindly.ai didn't just run a workshop — they changed how our entire faculty thinks about AI. Teachers who were scared of technology are now confident and excited."</p>
+            <div class="testi-author">
+              <div class="testi-av" style="background:rgba(79,126,247,.2);color:var(--accent)">PR</div>
+              <div>
+                <div class="testi-name">Priya Rajan</div>
+                <div class="testi-role">Principal, DPS Bengaluru (Pilot School)</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi reveal">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"Our students went from using ChatGPT mindlessly to actually questioning, evaluating, and thinking critically about AI. That transformation was remarkable."</p>
+            <div class="testi-author">
+              <div class="testi-av" style="background:rgba(52,201,138,.15);color:var(--accent-2)">SA</div>
+              <div>
+                <div class="testi-name">Suresh Arora</div>
+                <div class="testi-role">HOD Technology, Kendriya Vidyalaya, Pune</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center">
+      <div class="sec-eyebrow">Process</div>
+      <h2 class="sec-h2" style="margin:0 auto .9rem;text-align:center">From first call to lasting impact</h2>
+      <p class="sec-p" style="margin:0 auto;text-align:center">A simple, school-friendly process designed to get results fast. You can be live in as little as 2 weeks.</p>
+    </div>
+    <div class="steps-track">
+      <div class="step reveal">
+        <div class="step-circle">1</div>
+        <div class="step-label">Free Discovery Call</div>
+        <div class="step-desc">30 minutes to understand your school's needs, current AI readiness, and goals.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-circle">2</div>
+        <div class="step-label">School Assessment</div>
+        <div class="step-desc">We evaluate digital readiness, board curriculum, demographics, and faculty comfort.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-circle">3</div>
+        <div class="step-label">Customised Program</div>
+        <div class="step-desc">A tailored program — content, format, schedule — designed entirely around your school.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-circle">4</div>
+        <div class="step-label">Workshop Delivery</div>
+        <div class="step-desc">Expert facilitators run engaging sessions — in-person or live online, your choice.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-circle">5</div>
+        <div class="step-label">Ongoing Support</div>
+        <div class="step-desc">Resources, refreshers, and continuous guidance. We don't disappear after the workshop.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="roadmap-header reveal">
+      <div class="sec-eyebrow">Future Roadmap</div>
+      <h2 class="sec-h2">Where Mindly.ai is headed</h2>
+      <p class="sec-p">We're just beginning. Here's what's coming next as we scale AI education across India.</p>
+    </div>
+    <div class="roadmap-track">
+      <div class="rm-card reveal">
+        <div class="rm-q">2025 — Foundation</div>
+        <h3>Framework &amp; Curriculum</h3>
+        <p>Built the 5-stage Mindly Framework from the ground up. India-specific curriculum design. Teacher training model developed. Ethics curriculum finalised.</p>
+        <span class="rm-status rm-done"><span class="rm-dot"></span>Complete</span>
+      </div>
+      <div class="rm-card active reveal">
+        <div class="rm-q">2026 — Now</div>
+        <h3>Pilot School Cohort</h3>
+        <p>Onboarding our first cohort of forward-thinking schools. Running programs, gathering feedback, and proving impact. Pilot pricing available now.</p>
+        <span class="rm-status rm-now"><span class="rm-dot"></span>In Progress</span>
+      </div>
+      <div class="rm-card reveal">
+        <div class="rm-q">2026–27</div>
+        <h3>National Expansion</h3>
+        <p>Scaling to schools across multiple states. Launching the full Parent Education program. Building the teacher certification track.</p>
+        <span class="rm-status rm-next"><span class="rm-dot"></span>Coming Soon</span>
+      </div>
+      <div class="rm-card reveal">
+        <div class="rm-q">2027+</div>
+        <h3>Platform &amp; Certification</h3>
+        <p>Digital learning platform with student progress tracking, teacher certification, school dashboards, and potential state curriculum partnerships.</p>
+        <span class="rm-status rm-next"><span class="rm-dot"></span>Planned</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="sec-eyebrow">Get In Touch</div>
+        <h2 class="sec-h2">Request a free demo for your school</h2>
+        <p class="sec-p">See what Mindly.ai looks like inside your school. Our team will reach out within 24 hours.</p>
+        <div class="cta-features">
+          <div class="cta-feat"><span class="f-dot"></span>Free 30-minute discovery call</div>
+          <div class="cta-feat"><span class="f-dot"></span>Customised program proposal</div>
+          <div class="cta-feat"><span class="f-dot"></span>Go live in as little as 2 weeks</div>
+          <div class="cta-feat"><span class="f-dot"></span>No obligation, no pressure</div>
+        </div>
+      </div>
+      <div class="form-panel reveal">
+        <div id="formContent">
+          <div class="form-hd">Book a Demo</div>
+          <div class="form-sub">Fill in your details and we'll reach out shortly.</div>
+          <div class="frow">
+            <div class="fg">
+              <label>School Name *</label>
+              <input type="text" placeholder="e.g. DPS Bengaluru"/>
+            </div>
+            <div class="fg">
+              <label>Contact Person *</label>
+              <input type="text" placeholder="Your full name"/>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="fg">
+              <label>Email Address *</label>
+              <input type="email" placeholder="you@school.edu"/>
+            </div>
+            <div class="fg">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="+91 98765 43210"/>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="fg">
+              <label>Number of Students</label>
+              <select>
+                <option value="">Select range</option>
+                <option>Under 200</option>
+                <option>200 – 500</option>
+                <option>500 – 1,000</option>
+                <option>1,000 – 2,000</option>
+                <option>2,000+</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Program Interest</label>
+              <select>
+                <option value="">Select program</option>
+                <option>AI Awareness Workshops</option>
+                <option>Teacher Training</option>
+                <option>Student AI Literacy</option>
+                <option>Digital Wellbeing</option>
+                <option>Parent Education</option>
+                <option>Full School Package</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Anything else?</label>
+            <textarea placeholder="Specific needs, timeline, or questions…"></textarea>
+          </div>
+          <button class="btn btn-accent form-submit" onclick="handleSubmit()">Request Demo →</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="fs-check">✓</div>
+          <h3>Request received!</h3>
+          <p>Thank you for your interest in Mindly.ai. Our team will reach out within <strong>24 hours</strong> to schedule your free discovery call.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta-banner">
+  <div class="cta-inner reveal">
+    <div class="sec-eyebrow" style="text-align:center;margin-bottom:1rem">The AI generation is already here</div>
+    <h2>Prepare your school<br>before AI prepares them <em>without you.</em></h2>
+    <p>The schools that act now will produce students who don't just use AI — they understand it, question it, and lead with it. That window is open now.</p>
+    <div class="cta-btns">
+      <a href="#contact" class="btn btn-accent btn-lg">Book a Free Demo →</a>
+      <a href="#services" class="btn btn-ghost btn-lg">View All Programs</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-logo">
+      <span class="logo-mark" style="width:22px;height:22px;font-size:.6rem;border-radius:5px">M</span>
+      Mindly.ai
+    </div>
+    <p>© 2026 Mindly.ai · AI Education for Schools · India</p>
+    <div class="foot-links">
+      <a href="#problem">The Problem</a>
+      <a href="#mindly-framework">Framework</a>
+      <a href="#for-you">Who It's For</a>
+      <a href="#services">Programs</a>
+      <a href="#pilot">Pilot Program</a>
+      <a href="#story">Our Story</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 10), {passive:true});
+
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 60);
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+function handleSubmit() {
+  document.getElementById('formContent').style.display = 'none';
+  const s = document.getElementById('formSuccess');
+  s.style.display = 'block';
+  s.style.animation = 'fadeUp .45s ease both';
+}
+
+// Animate stat bars on scroll
+const bars = document.querySelectorAll('.stat-bar-fill');
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = e.target.style.width;
+      e.target.style.width = '0';
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          e.target.style.transition = 'width 1.4s cubic-bezier(.4,0,.2,1)';
+          e.target.style.width = target;
+        }, 80);
+      });
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+bars.forEach(b => barObs.observe(b));
+</script>
+</body>
+</html>
